@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#7C3AED',
+                        accent: '#EC4899',
+                        neutral: '#1F2937',
+                        "base-100": '#FFFFFF',
+                        info: '#3ABFF8',
+                        success: '#36D399',
+                        warning: '#FBBD23',
+                        error: '#F87272'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .glass-effect {
+                @apply bg-white/10 backdrop-blur-lg border border-white/20;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 min-h-screen text-white font-sans">
+    <header class="w-full py-6 px-4 md:px-8 lg:px-16 flex justify-between items-center glass-effect sticky top-0 z-50 transition-custom">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                <i class="fa fa-comments text-xl"></i>
+            </div>
+            <h1 class="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">智能客服助手</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button id="downloadBtn" class="px-4 py-2 rounded-lg bg-primary/80 hover:bg-primary transition-custom flex items-center space-x-2">
+                <i class="fa fa-download"></i>
+                <span class="hidden sm:inline">下载对话</span>
+            </button>
+            <button id="themeToggle" class="p-2 rounded-full hover:bg-white/10 transition-custom">
+                <i class="fa fa-moon-o"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <section class="mb-8 text-center">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-shadow mb-4">智能客服，随时为您服务</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto">无论您有什么问题，我们的AI客服都能为您提供及时、准确的解答。请在下方输入框中描述您的问题。</p>
+        </section>
+
+        <div class="glass-effect rounded-2xl overflow-hidden shadow-2xl">
+
+            <!-- 对话区域 -->
+            <div id="chatContainer" class="h-[clamp(400px,60vh,600px)] overflow-y-auto p-4 space-y-4">
+                <!-- 欢迎消息 -->
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+                        <i class="fa fa-robot"></i>
+                    </div>
+                    <div class="max-w-[80%]">
+                        <div class="glass-effect p-4 rounded-lg rounded-tl-none">
+                            <p>您好！我是您的智能客服助手。请输入您的问题，我会尽力为您解答。</p>
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">刚刚</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="p-4 border-t border-white/10 bg-white/5">
+                <form id="chatForm" class="flex gap-2">
+                    <textarea id="userInput" rows="1" placeholder="请输入您的问题..." 
+                        class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 text-white placeholder-gray-400 resize-none transition-custom"></textarea>
+                    <button type="submit" class="p-3 rounded-lg bg-primary hover:bg-primary/90 transition-custom flex-shrink-0">
+                        <i class="fa fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full py-6 px-4 text-center text-gray-400 text-sm">
+        <p>© 2023 智能客服系统 | 由AI技术驱动</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
